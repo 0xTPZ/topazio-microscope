@@ -43,3 +43,15 @@ O log do run 47573108360 também registrou que `simctl bootstatus` não aceita a
 opção `-t` no Xcode disponível; essa opção foi removida no commit seguinte.
 Mesmo após essa correção, o teste de runtime permaneceu sem aprovação, então
 não se deve tratar a compilação como teste de instalação.
+
+## Fechamento desta rodada — 2026-12-05
+
+Escopo encerrado sem iOS/iPadOS. O protótipo nativo fica preservado como referência; não é uma versão para download. Não há IPA, pacote de simulador validado nem teste em aparelhos físicos.
+
+- Windows: instalador aprovado pelo responsável, mantido sem alterações.
+- Android: APK de teste, validado em emulador com imagem sintética; câmera USB física não testada.
+- Linux x86_64 e macOS Intel: candidatos portáteis compilados no CI; não equivalem a instalações validadas em máquinas físicas. Apple Silicon não validado.
+- Pacotes existentes correspondem às revisões indicadas nos nomes; a documentação de encerramento não altera os binários.
+- Referência: [testes dos pacotes arquivados](https://github.com/0xTPZ/topazio-microscope/actions/runs/47571017677) e [último teste do alvo Apple](https://github.com/0xTPZ/topazio-microscope/actions/runs/47574363643).
+
+Licença e distribuição serão tratadas em outra rodada. Não houve merge ou release neste fechamento.

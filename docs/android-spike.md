@@ -26,6 +26,13 @@ e a conversão do transporte UVC exigiria suporte do fabricante, do sistema ou
 uma biblioteca externa cuja origem, manutenção e licença deverão ser avaliadas
 antes de ser adicionada.
 
+Também existe uma ponte opcional `Camera2ExternalCapture`: ela lista somente
+IDs que o sistema reporta com `LENS_FACING_EXTERNAL`, pede a permissão de
+câmera em tempo de execução e entrega JPEGs ao aplicativo, encerrando com
+mensagem clara em caso de recusa, desconexão ou ausência de saída Camera2.
+Ela não transforma um USB UVC bruto em câmera Camera2 e não é iniciada
+automaticamente pelo spike sintético.
+
 O Android documenta USB Host e câmeras externas em aparelhos compatíveis, mas
 a disponibilidade depende do hardware e do sistema. A próxima etapa física,
 fora desta missão, é testar enumeração/permissão em um dispositivo Android com

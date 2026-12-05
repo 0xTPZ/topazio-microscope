@@ -14,5 +14,169 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - run: python -m py_compile run_app.py topazio_microscope/app.py topazio_microscope/image/processing.py
-      - run: python -c "from tests.test_processing import test_focus_and_profiles; test_focus_and_profiles(); print('processing tests passed')"
+      - run: python -m py_compile run_app.py topazio_microscope/app.py topazio_microscope/app_v02.py topazio_microscope/capture/camera.py topazio_microscope/capture/worker.py topazio_microscope/capture/recording.py topazio_microscope/inspection/annotations.py topazio_microscope/vision/metrics.py topazio_microscope/vision/alignment.py topazio_microscope/analysis/assistant.py topazio_microscope/analysis/providers.py topazio_microscope/rules/repair.py topazio_microscope/models/repair.py topazio_microscope/reports/repair.py topazio_microscope/ui/roi_canvas.py packaging/windows/installer_app.py
+      - run: python -c "from tests.test_processing import test_focus_and_profiles; test_focus_and_profiles(); from tests.test_annotations_and_planning import test_annotation_layers_coordinates_and_roundtrip; test_annotation_layers_coordinates_and_roundtrip(); from tests.test_worker_and_recording import test_worker_lifecycle_without_camera,test_recording_dimensions_with_zoom; test_worker_lifecycle_without_camera(); test_recording_dimensions_with_zoom(); from tests.test_repair_assistant import test_roi_metrics_and_explicit_guidance,test_comparison_overlay_and_difference,test_report_roundtrip_and_manual_result,test_optional_model_provider_is_offline_and_explicit,test_assistant_interface_initialization_and_analysis,test_orb_alignment_with_sparse_descriptors,test_assistant_report_initialized_and_results_replaced,test_roi_canvas_repeated_frames_with_selection; test_roi_metrics_and_explicit_guidance(); test_comparison_overlay_and_difference(); test_report_roundtrip_and_manual_result(); test_optional_model_provider_is_offline_and_explicit(); test_assistant_interface_initialization_and_analysis(); test_orb_alignment_with_sparse_descriptors(); test_assistant_report_initialized_and_results_replaced(); test_roi_canvas_repeated_frames_with_selection(); from tests.test_ui_polish import test_capture_surface_keeps_quick_actions_and_advanced_tabs,test_capture_surface_is_readable_at_supported_sizes; test_capture_surface_keeps_quick_actions_and_advanced_tabs(); test_capture_surface_is_readable_at_supported_sizes(); from tests.test_platform_backends import test_platform_backend_contract; test_platform_backend_contract(); from tests.test_distribution import test_existing_shortcut_is_non_blocking_and_preserved,test_failed_copy_cleans_only_own_attempt_and_retry_succeeds,test_launch_once_uses_installed_cwd_and_deduplicates; test_existing_shortcut_is_non_blocking_and_preserved(); test_failed_copy_cleans_only_own_attempt_and_retry_succeeds(); test_launch_once_uses_installed_cwd_and_deduplicates(); print('headless tests passed')"
+      - run: python tests/layout_responsive.py
+
+  linux-candidate:
+    runs-on: ubuntu-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install headless Qt runtime
+        run: sudo apt-get update && sudo apt-get install -y libegl1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m py_compile run_app.py topazio_microscope/capture/camera.py topazio_microscope/capture/worker.py packaging/windows/installer_app.py
+      - run: python -c "from tests.test_platform_backends import test_platform_backend_contract; test_platform_backend_contract(); from tests.test_worker_and_recording import test_worker_lifecycle_without_camera,test_recording_dimensions_with_zoom; test_worker_lifecycle_without_camera(); test_recording_dimensions_with_zoom(); from tests.test_distribution import test_existing_shortcut_is_non_blocking_and_preserved,test_failed_copy_cleans_only_own_attempt_and_retry_succeeds,test_launch_once_uses_installed_cwd_and_deduplicates; test_existing_shortcut_is_non_blocking_and_preserved(); test_failed_copy_cleans_only_own_attempt_and_retry_succeeds(); test_launch_once_uses_installed_cwd_and_deduplicates(); print('linux headless tests passed')"
+      - run: bash packaging/linux/build.sh
+      - name: Upload Linux candidate artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: topazio-microscope-linux-x86_64-${{ github.sha }}
+          path: |
+            artifacts/linux/TopazioMicroscope-linux-x86_64.tar.gz
+            artifacts/linux/TopazioMicroscope-linux-x86_64.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  macos-candidate:
+    # macos-13 foi retirado; este runner mantém x86_64 para as wheels atuais.
+    runs-on: macos-15-intel
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m py_compile run_app.py topazio_microscope/capture/camera.py topazio_microscope/capture/worker.py packaging/windows/installer_app.py
+      - run: python -c "from tests.test_platform_backends import test_platform_backend_contract; test_platform_backend_contract(); from tests.test_processing import test_focus_and_profiles; test_focus_and_profiles(); from tests.test_worker_and_recording import test_worker_lifecycle_without_camera,test_recording_dimensions_with_zoom; test_worker_lifecycle_without_camera(); test_recording_dimensions_with_zoom(); from tests.test_ui_polish import test_capture_surface_keeps_quick_actions_and_advanced_tabs,test_capture_surface_is_readable_at_supported_sizes; test_capture_surface_keeps_quick_actions_and_advanced_tabs(); test_capture_surface_is_readable_at_supported_sizes(); print('macOS headless tests passed')"
+      - run: python tests/layout_responsive.py
+      - run: bash packaging/macos/build.sh
+      - name: Upload macOS candidate artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: topazio-microscope-macos-${{ github.sha }}
+          path: |
+            artifacts/macos/TopazioMicroscope-macos-*.tar.gz
+            artifacts/macos/TopazioMicroscope-macos-*.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  android-spike:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install fixed Android SDK components
+        shell: bash
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          test -x "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0" "emulator" "system-images;android-35;google_apis;x86_64"
+      - name: Build reproducible debug APK
+        run: gradle --no-daemon -p mobile/android assembleDebug
+      - name: Enable KVM for emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test APK in emulator without camera
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          disable-animations: true
+          script: |
+            adb install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -n com.topaziolabs.microscope.mobile/.MainActivity
+            adb shell 'for i in $(seq 1 30); do run-as com.topaziolabs.microscope.mobile test -s files/synthetic_frame.png && exit 0; sleep 1; done; exit 1'
+      - name: Upload Android spike APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: topazio-microscope-android-spike-${{ github.sha }}
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  apple-toolchain-check:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect Apple SDK toolchain
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-path
+          xcrun simctl list runtimes
+      - name: Confirm no mobile Apple project is claimed
+        run: test ! -e mobile/ios/TopazioMicroscope.xcodeproj
+
+  apple-simulator-spike:
+    needs: apple-toolchain-check
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned iOS simulator app
+        run: |
+          xcodebuild -project mobile/apple/TopazioSynthetic.xcodeproj \
+            -scheme TopazioSynthetic \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath artifacts/apple-derived \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Install and test synthetic frame in simulator
+        shell: bash
+        run: |
+          DEVICE_ID="$(xcrun simctl list devices available | awk -F '[()]' '/iPhone 16/ {print $2; exit}')"
+          if test -z "$DEVICE_ID"; then
+            DEVICE_ID="$(xcrun simctl list devices available | sed -n 's/.*(\([0-9A-F-]*\)).*/\1/p' | head -n 1)"
+          fi
+          test -n "$DEVICE_ID"
+          xcrun simctl shutdown all 2>/dev/null || true
+          xcrun simctl boot "$DEVICE_ID" 2>/dev/null || true
+          xcrun simctl bootstatus "$DEVICE_ID" -b
+          APP="artifacts/apple-derived/Build/Products/Debug-iphonesimulator/TopazioSynthetic.app"
+          test -d "$APP"
+          xcrun simctl install "$DEVICE_ID" "$APP"
+          xcrun simctl launch "$DEVICE_ID" com.topaziolabs.microscope.synthetic
+          for attempt in $(seq 1 30); do
+            CONTAINER="$(xcrun simctl get_app_container "$DEVICE_ID" com.topaziolabs.microscope.synthetic data 2>/dev/null || true)"
+            if test -n "$CONTAINER" && test -s "$CONTAINER/Documents/synthetic_frame.png"; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "synthetic_frame.png was not exported by the simulator app"
+          exit 1
+      - name: Package unsigned simulator candidate
+        run: |
+          mkdir -p artifacts
+          ditto -c -k --sequesterRsrc --keepParent \
+            artifacts/apple-derived/Build/Products/Debug-iphonesimulator/TopazioSynthetic.app \
+            artifacts/topazio-microscope-ios-simulator-x86_64-${{ github.sha }}.zip
+      - name: Upload Apple simulator candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: topazio-microscope-ios-simulator-${{ github.sha }}
+          path: artifacts/topazio-microscope-ios-simulator-*.zip
+          if-no-files-found: error
+          retention-days: 7

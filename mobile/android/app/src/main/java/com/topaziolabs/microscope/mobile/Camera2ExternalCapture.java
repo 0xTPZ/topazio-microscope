@@ -11,6 +11,7 @@ import android.hardware.camera2.CameraDevice;
 import android.hardware.camera2.CameraManager;
 import android.hardware.camera2.CaptureRequest;
 import android.media.Image;
+import android.graphics.ImageFormat;
 import android.media.ImageReader;
 import android.os.Handler;
 import android.os.HandlerThread;
@@ -65,7 +66,7 @@ final class Camera2ExternalCapture {
         thread = new HandlerThread("topazio-camera2");
         thread.start();
         handler = new Handler(thread.getLooper());
-        reader = ImageReader.newInstance(640, 480,  ImageReader.FORMAT_JPEG, 2);
+        reader = ImageReader.newInstance(640, 480, ImageFormat.JPEG, 2);
         reader.setOnImageAvailableListener(source -> {
             try (Image image = source.acquireLatestImage()) {
                 if (image == null) return;

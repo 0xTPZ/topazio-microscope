@@ -30,6 +30,9 @@ de que um microscópio específico funcionará sem teste físico.
    hardware UVC é suportado pelo modelo de iPad e pelo caminho de acessórios;
    não há IPA nem fluxo de câmera neste repositório.
 
+O estudo detalhado e os gates para esses dois projetos estão em
+[`docs/mobile-feasibility.md`](mobile-feasibility.md).
+
 Em ambas as plataformas móveis, permissões, ciclo de vida, UI touch e
 compatibilidade do hardware precisam ser validados antes de prometer suporte.
 

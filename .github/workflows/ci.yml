@@ -90,7 +90,7 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0" "emulator" "system-images;android-35;google_apis;x86_64"
       - name: Build reproducible debug APK
-        run: gradle --no-daemon --offline=false -p mobile/android assembleDebug
+        run: gradle --no-daemon -p mobile/android assembleDebug
       - name: Test APK in emulator without camera
         uses: reactivecircus/android-emulator-runner@v2
         with:

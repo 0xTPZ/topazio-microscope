@@ -67,7 +67,7 @@ class MainWindowV02(QMainWindow):
     def build_capture_tab(self):
         self.video=QLabel('Sem imagem\n\nInicie a captura para visualizar a placa'); self.video.setAlignment(Qt.AlignCenter); self.video.setWordWrap(True); self.video.setMinimumSize(260,160); self.video.setSizePolicy(QSizePolicy.Expanding,QSizePolicy.Expanding); self.video.setObjectName('video'); self.video.setProperty('state','empty'); self.video.setAccessibleName('Área de visualização')
         self.camera=QComboBox(); self.camera.addItems([str(i) for i in range(8)]); self.camera.setToolTip('Índice do dispositivo de câmera exposto pelo OpenCV')
-        self.backend=QComboBox(); self.backend.addItems(BACKENDS.keys()); self.backend.setToolTip('Backend de captura do Windows')
+        self.backend=QComboBox(); self.backend.addItems(BACKENDS.keys()); self.backend.setToolTip('Backend de captura disponível nesta plataforma')
         self.res=QComboBox(); self.res.addItems(['640x480','800x600','1280x720','1920x1080']); self.res.setCurrentText('1280x720')
         self.profile=QComboBox(); self.profile.addItems(['Normal','Alto contraste','Realce de trilhas','Realce de solda','Escala de cinza','Detecção de bordas'])
         self.zoom_slider=self.slider(100,400,100); self.zoom_slider.valueChanged.connect(lambda v: setattr(self,'zoom',v/100))

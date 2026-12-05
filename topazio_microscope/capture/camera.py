@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from pathlib import Path
+import sys
 import time
 import cv2
 
@@ -15,7 +16,24 @@ class CameraResult:
     fourcc: str = ''
     error: str = ''
 
-BACKENDS = {'DirectShow': cv2.CAP_DSHOW, 'Media Foundation': cv2.CAP_MSMF}
+def platform_backends() -> dict[str, int]:
+    """Retorna somente backends apropriados para a plataforma atual.
+
+    No Windows, a ordem e os nomes homologados permanecem DirectShow e Media
+    Foundation. Linux e macOS recebem os backends nativos apenas como
+    candidato multiplataforma; a presença física da câmera ainda precisa ser
+    validada no sistema correspondente.
+    """
+    if sys.platform.startswith('win'):
+        return {'DirectShow': cv2.CAP_DSHOW, 'Media Foundation': cv2.CAP_MSMF}
+    if sys.platform.startswith('linux'):
+        return {'V4L2': cv2.CAP_V4L2, 'Any': cv2.CAP_ANY}
+    if sys.platform == 'darwin':
+        return {'AVFoundation': cv2.CAP_AVFOUNDATION, 'Any': cv2.CAP_ANY}
+    return {'Any': cv2.CAP_ANY}
+
+
+BACKENDS = platform_backends()
 
 def probe(index: int, backend_name: str, fourcc: str | None = None, width=1280, height=720) -> CameraResult:
     api = BACKENDS[backend_name]

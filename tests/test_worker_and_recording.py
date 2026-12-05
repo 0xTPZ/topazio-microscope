@@ -6,6 +6,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 from topazio_microscope.capture.worker import CameraWorker
+from topazio_microscope.capture.camera import BACKENDS
 from topazio_microscope.capture.recording import normalize_frame
 
 class FakeCapture:
@@ -21,7 +22,7 @@ class FakeCapture:
 def test_worker_lifecycle_without_camera():
     fake = FakeCapture()
     with patch('topazio_microscope.capture.worker.cv2.VideoCapture', return_value=fake):
-        worker = CameraWorker(0, 'DirectShow', 1280, 720); frames=[]; worker.frame_ready.connect(lambda frame: (frames.append(frame), worker.stop()))
+        worker = CameraWorker(0, next(iter(BACKENDS)), 1280, 720); frames=[]; worker.frame_ready.connect(lambda frame: (frames.append(frame), worker.stop()))
         worker.run()
     assert frames and fake.released
 

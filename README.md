@@ -38,13 +38,40 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe run_app.py
 ```
 
-O diagnóstico testa DirectShow (`CAP_DSHOW`) e Media Foundation (`CAP_MSMF`), percorre MJPG/YUY2 e salva uma amostra em `captures/` quando há frame válido.
+No Windows, o diagnóstico testa DirectShow (`CAP_DSHOW`) e Media Foundation
+(`CAP_MSMF`), percorre MJPG/YUY2 e salva uma amostra em `captures/` quando há
+frame válido. Em CI e testes headless, não conecte nem abra câmera física.
 
-## Executável
+## Uso e desinstalação
+
+1. Abra o aplicativo e selecione o backend exibido para a plataforma.
+2. Inicie a captura explicitamente; a enumeração não confirma que uma câmera
+   específica é o microscópio.
+3. Use Foto, Gravar e Congelar na área principal. O Repair Assistant trabalha
+   localmente e distingue observação visual de hipótese.
+4. Para remover uma instalação Windows criada pelo instalador, use o próprio
+   assistente. Capturas e sessões ficam fora da pasta dos binários.
+
+O instalador Windows ShortcutSafe não está no Git: o código-fonte e o script
+reprodutível ficam em `packaging/windows/`. O pacote homologado continua sendo
+preservado fora do repositório; não substitua a Daily durante builds.
+
+## Builds reproduzíveis
 
 ```powershell
-.\.venv\Scripts\pyinstaller.exe --noconfirm --clean --windowed --icon assets\topazio-microscope.ico --add-data "assets;assets" --name TopazioMicroscope --paths . run_app.py
+.\packaging\windows\build.ps1 -Python .\.venv\Scripts\python.exe
 ```
+
+O script gera o aplicativo e o instalador em `artifacts/windows/`, sem
+versionar executáveis, capturas ou DLLs. Para o candidato Linux:
+
+```bash
+./packaging/linux/build.sh
+```
+
+Consulte a [matriz de plataformas](docs/platform-support.md), o
+[relatório de licenças](docs/distribution-licenses.md) e os gates de
+[publicação Windows](packaging/windows/notices/PUBLICATION-GATES.md).
 
 ## Estrutura
 
@@ -60,8 +87,19 @@ O diagnóstico testa DirectShow (`CAP_DSHOW`) e Media Foundation (`CAP_MSMF`), p
 - assistente de foco baseado em métricas locais;
 - módulo opcional de IA somente quando houver benefício real.
 
+## Matriz de plataformas
+
+Windows é a única plataforma com validação física do microscópio registrada
+nesta linha. Linux é o próximo candidato, com build/CI sem câmera. macOS ainda
+precisa de build e validação física. Android e iOS não são suportados pelo
+aplicativo desktop atual; não há APK/IPA neste repositório. Veja
+[docs/platform-support.md](docs/platform-support.md).
+
 ## Licença
 
-O projeto usa **Apache-2.0**: permite uso comercial e distribuição, inclui uma concessão explícita de patentes e mantém uma base permissiva para contribuições. MIT seria mais curta, mas não oferece a mesma proteção de patentes; GPL exigiria que derivados fossem distribuídos sob GPL, o que reduziria a flexibilidade de integração.
+O projeto usa **Apache-2.0**. Esta revisão mantém a licença vigente e não
+escolhe outra licença para o projeto.
 
-Veja [LICENSE](LICENSE), [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/focus-analysis.md](docs/focus-analysis.md).
+Veja [LICENSE](LICENSE), [CONTRIBUTING.md](CONTRIBUTING.md),
+[docs/focus-analysis.md](docs/focus-analysis.md) e
+[docs/distribution-licenses.md](docs/distribution-licenses.md).

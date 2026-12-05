@@ -28,23 +28,17 @@ O executável instalado permaneceu responsivo. O working set observado em repous
 
 ## USB físico
 
-O Windows identificou:
+Este relatório público não inclui nome, VID/PID, caminhos locais, capturas ou
+identificadores do dispositivo. A validação física do microscópio pertence ao
+ambiente de bancada e deve ser repetida manualmente na instalação autorizada.
 
-- Nome: `USB 2.0 Camera`;
-- VID/PID: `05E3:F12B`;
-- Classe: Camera;
-- Estado PnP: OK.
+Na execução histórica, a captura do Repair Assistant ficou pendente: um
+backend não abriu o dispositivo e o outro não entregou frames. Isso não é
+tratado como aprovação de captura nem como diagnóstico de driver.
 
-Nesta execução, a captura física do Repair Assistant ficou pendente. DirectShow não abriu o índice 0 e Media Foundation abriu o dispositivo, mas não entregou frames, com erro `-1072875772`. A causa operacional mais provável é que outra instância do aplicativo esteja usando o dispositivo ou que o estado do driver/câmera precise ser reinicializado.
-
-Para repetir o teste, fechar primeiro as instâncias do Topázio que possam estar capturando vídeo, especialmente:
-
-`C:\Users\User\Documents\TopazioLabs\Microscope\dist_repair_assistant_portable\TopazioRepairAssistant\TopazioRepairAssistant.exe`
-
-e, se a câmera tiver sido iniciada nela:
-
-`C:\Users\User\Documents\TopazioLabs\TopazioMicroscope-Daily-20251025\TopazioMicroscopeDaily.exe`
-
-Depois abrir somente a instalação diária, iniciar a câmera, selecionar uma ROI na aba Assistente, analisar, capturar o melhor frame e exportar um relatório.
+Para repetir o teste, fechar as instâncias locais que possam usar vídeo, abrir
+somente a instalação diária, iniciar a câmera, selecionar uma ROI na aba
+Assistente, analisar, capturar o melhor frame e exportar um relatório. Os
+caminhos concretos e identificadores ficam fora do repositório público.
 
 Nenhum processo foi encerrado automaticamente, nenhum driver foi alterado e nenhuma release estável foi publicada.

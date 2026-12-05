@@ -45,3 +45,16 @@ Limitação: o módulo não confirma rompimentos elétricos, não movimenta lent
 - falha ao abrir o gravador agora é informada ao usuário;
 - ciclo de vida do worker captura exceções, libera a câmera em `finally` e aguarda a thread no fechamento;
 - CI cobre interface v0.2, worker simulado, serialização, planejamento e dimensões de gravação.
+## Unreleased — portabilidade e distribuição revisável
+
+- preservada a base Windows homologada em `f62b96e` e o fluxo ShortcutSafe;
+- adicionados build reproduzível do app/instalador Windows e candidato Linux;
+- backends portáveis: Windows mantém DirectShow/Media Foundation, Linux usa
+  V4L2/Any e macOS usa AVFoundation/Any;
+- adicionada matriz honesta de plataformas, uso/desinstalação e gates de
+  licenças/avisos de Qt, PySide6, Shiboken6, OpenCV/FFmpeg, PyInstaller e
+  runtimes Microsoft;
+- ampliadas regressões headless para destino, atalho preexistente, retry e
+  limpeza transacional.
+
+Esta entrada não representa release, assinatura, loja ou suporte físico novo.

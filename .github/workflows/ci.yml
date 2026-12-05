@@ -153,7 +153,7 @@ jobs:
           test -n "$DEVICE_ID"
           xcrun simctl shutdown all 2>/dev/null || true
           xcrun simctl boot "$DEVICE_ID" 2>/dev/null || true
-          xcrun simctl bootstatus "$DEVICE_ID" -b -t 120
+          xcrun simctl bootstatus "$DEVICE_ID" -b
           APP="artifacts/apple-derived/Build/Products/Debug-iphonesimulator/TopazioSynthetic.app"
           test -d "$APP"
           xcrun simctl install "$DEVICE_ID" "$APP"

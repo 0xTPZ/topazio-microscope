@@ -66,6 +66,26 @@ Para transporte, o pacote portátil ZIP desta rodada possui o SHA-256:
 7695AD60212B96C05EA8A3D886998EFB6A06738ECC0E80F0A47B062E2529BBCD
 ```
 
+## Revisão legal do pacote R2
+
+Foi preparado, fora do repositório, o pacote
+`TopazioMicroscopeDailyPolish-0.2.0-daily-polish-win64-portable-r2-legal-review.zip`.
+Ele contém instruções em português, manifesto SHA-256, licença Apache-2.0 do
+projeto e os avisos/licenças disponíveis para Python, Qt/PySide6/Shiboken6,
+OpenCV/FFmpeg, NumPy/OpenBLAS, PyInstaller e OpenSSL.
+
+SHA-256 do ZIP R2:
+
+```text
+F26D8CA95BCA95B8E044FB61ED09F2CB918E02324AA1FFA4FE9BB3A133A40A64
+```
+
+A comparação do R2 contra o candidato técnico R1 encontrou 249 arquivos
+preexistentes com zero divergências; o executável preservou o SHA-256 acima.
+O R2 é somente para revisão interna. A publicação permanece bloqueada até
+fechar a fonte correspondente LGPL do Qt/PySide6, a fonte exata do FFmpeg
+embutido no OpenCV e a autorização de redistribuição dos DLLs VC/UCRT.
+
 ## Limites da validação
 
 O pacote candidato foi iniciado sem câmera para verificar DLLs, Qt, recursos e

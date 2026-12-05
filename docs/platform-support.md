@@ -7,7 +7,7 @@
 | Windows 10/11 x64 | PySide6 + PyInstaller | DirectShow e Media Foundation | Homologado na bancada no payload Windows aprovado; o repositório contém a fonte e o build, não o binário |
 | Linux x86_64 | PySide6 + PyInstaller | V4L2/Any | Candidato de CI/headless; build e testes sem câmera preparados, UVC físico ainda não testado |
 | macOS | PySide6 + PyInstaller | AVFoundation/Any | Candidato CI nativo x86_64; build e testes headless preparados, câmera física e permissões ainda não testadas |
-| Android | Não há aplicativo móvel neste repositório | OTG/UVC depende de API, permissões e hardware | Não suportado; nenhum APK foi gerado |
+| Android | Spike nativo mínimo em CI | USB Host/Camera2/UVC depende de API, permissões e hardware | APK debug sintético e emulador validados; USB/UVC físico não testado |
 | iOS/iPadOS | Não há aplicativo móvel neste repositório | USB/UVC depende de acessórios e APIs da Apple | Não suportado; nenhum IPA foi gerado |
 
 O backend é escolhido por plataforma em `capture/camera.py`. No Windows, os
@@ -23,15 +23,19 @@ de que um microscópio específico funcionará sem teste físico.
    depois validar um dispositivo UVC real.
 3. macOS: baixar o artefato do CI, testar abertura no macOS e confirmar
    assinatura, permissões de câmera e AVFoundation em um Mac com o dispositivo.
-4. Android: iniciar projeto móvel separado usando USB Host/OTG e avaliar se o
-   dispositivo é exposto como câmera externa pelo Camera2; o motor Python/PySide6
-   desktop não é um APK.
+4. Android: o spike mínimo de toolchain está em
+   [`docs/android-spike.md`](android-spike.md); o próximo gate é testar USB
+   Host/OTG e avaliar se o dispositivo é exposto como câmera externa pelo
+   Camera2. O motor Python/PySide6 desktop não é um APK.
 5. iOS/iPadOS: tratar como projeto móvel separado e confirmar primeiro se o
    hardware UVC é suportado pelo modelo de iPad e pelo caminho de acessórios;
    não há IPA nem fluxo de câmera neste repositório.
 
 O estudo detalhado e os gates para esses dois projetos estão em
 [`docs/mobile-feasibility.md`](mobile-feasibility.md).
+
+Os hashes e a retenção dos candidatos CI estão registrados em
+[`docs/ci-artifacts-20261205.md`](ci-artifacts-20261205.md).
 
 Em ambas as plataformas móveis, permissões, ciclo de vida, UI touch e
 compatibilidade do hardware precisam ser validados antes de prometer suporte.

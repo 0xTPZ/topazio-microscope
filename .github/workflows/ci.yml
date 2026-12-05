@@ -33,3 +33,12 @@ jobs:
       - run: python -m py_compile run_app.py topazio_microscope/capture/camera.py topazio_microscope/capture/worker.py packaging/windows/installer_app.py
       - run: python -c "from tests.test_platform_backends import test_platform_backend_contract; test_platform_backend_contract(); from tests.test_worker_and_recording import test_worker_lifecycle_without_camera,test_recording_dimensions_with_zoom; test_worker_lifecycle_without_camera(); test_recording_dimensions_with_zoom(); from tests.test_distribution import test_existing_shortcut_is_non_blocking_and_preserved,test_failed_copy_cleans_only_own_attempt_and_retry_succeeds,test_launch_once_uses_installed_cwd_and_deduplicates; test_existing_shortcut_is_non_blocking_and_preserved(); test_failed_copy_cleans_only_own_attempt_and_retry_succeeds(); test_launch_once_uses_installed_cwd_and_deduplicates(); print('linux headless tests passed')"
       - run: bash packaging/linux/build.sh
+      - name: Upload Linux candidate artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: topazio-microscope-linux-x86_64-${{ github.sha }}
+          path: |
+            artifacts/linux/TopazioMicroscope-linux-x86_64.tar.gz
+            artifacts/linux/TopazioMicroscope-linux-x86_64.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 7

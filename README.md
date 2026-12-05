@@ -17,6 +17,8 @@ Autor e mantenedor: **0xTPZ** · Topázio Labs / Topazioverse
 - congelamento, captura PNG, gravação AVI e tela cheia;
 - ícone Topázio integrado ao aplicativo.
 
+Na aba **Captura**, a imagem ocupa a área principal e as ações **Foto**, **Gravar** e **Congelar** ficam junto da visualização. O cabeçalho informa o estado da câmera e a resolução/FPS reais; ajustes avançados continuam organizados nas abas laterais.
+
 ## v0.2
 
 A branch `v0.2` adiciona layout responsivo para telas pequenas, controles em abas, captura assíncrona, resolução/FPS reais, galeria de sessão, anotações editáveis, planejamento visual de trilhas e foco assistido. O planejamento é apenas uma hipótese visual: qualquer reparo deve ser validado por esquema elétrico e multímetro.

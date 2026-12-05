@@ -116,3 +116,16 @@ jobs:
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7
+
+  apple-toolchain-check:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect Apple SDK toolchain
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-path
+          xcrun simctl list runtimes
+      - name: Confirm no mobile Apple project is claimed
+        run: test ! -e mobile/ios/TopazioMicroscope.xcodeproj

@@ -27,5 +27,7 @@ e [External Accessory](https://developer.apple.com/documentation/externalaccesso
 4. Testar o microscópio por cabo/adaptador compatível e registrar modelo do
    iPad, versão do sistema e resultado.
 
-Status: bloqueado por SDK/runner Apple ausente nesta máquina; nenhum suporte
-Apple é anunciado como pronto.
+O CI agora tem um gate separado para inspecionar Xcode, SDK do simulador e
+runtimes disponíveis no runner macOS. Isso valida somente a disponibilidade da
+toolchain; como ainda não há um projeto iOS/iPadOS no repositório, não gera IPA
+nem declara suporte Apple pronto.

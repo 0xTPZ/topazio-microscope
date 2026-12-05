@@ -146,10 +146,14 @@ jobs:
       - name: Install and test synthetic frame in simulator
         shell: bash
         run: |
-          DEVICE_ID="$(xcrun simctl list devices available | sed -n 's/.*(\([0-9A-F-]*\)).*/\1/p' | head -n 1)"
+          DEVICE_ID="$(xcrun simctl list devices available | awk -F '[()]' '/iPhone 16/ {print $2; exit}')"
+          if test -z "$DEVICE_ID"; then
+            DEVICE_ID="$(xcrun simctl list devices available | sed -n 's/.*(\([0-9A-F-]*\)).*/\1/p' | head -n 1)"
+          fi
           test -n "$DEVICE_ID"
+          xcrun simctl shutdown all 2>/dev/null || true
           xcrun simctl boot "$DEVICE_ID" 2>/dev/null || true
-          xcrun simctl bootstatus "$DEVICE_ID" -b
+          xcrun simctl bootstatus "$DEVICE_ID" -b -t 120
           APP="artifacts/apple-derived/Build/Products/Debug-iphonesimulator/TopazioSynthetic.app"
           test -d "$APP"
           xcrun simctl install "$DEVICE_ID" "$APP"

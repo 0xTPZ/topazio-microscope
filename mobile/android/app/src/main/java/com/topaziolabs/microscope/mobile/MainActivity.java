@@ -9,21 +9,26 @@ import android.graphics.Paint;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
+import android.hardware.usb.UsbDevice;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.List;
 
 /**
  * Proof-of-viability only: synthetic frame rendering/export, without camera or USB access.
  */
-public final class MainActivity extends Activity {
+public final class MainActivity extends Activity implements UsbUvcManager.Listener {
     private static final int WIDTH = 640;
     private static final int HEIGHT = 480;
+    private UsbUvcManager usbUvcManager;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        usbUvcManager = new UsbUvcManager(this, this);
+        usbUvcManager.start();
         Bitmap frame = createSyntheticFrame();
         setContentView(new SyntheticFrameView(this, frame));
         File exported = new File(getFilesDir(), "synthetic_frame.png");
@@ -33,6 +38,20 @@ public final class MainActivity extends Activity {
         } catch (IOException error) {
             throw new IllegalStateException("Falha ao exportar frame sintético", error);
         }
+    }
+
+    @Override protected void onDestroy() {
+        if (usbUvcManager != null) usbUvcManager.stop();
+        super.onDestroy();
+    }
+
+    @Override public void onDevicesChanged(List<UsbDevice> devices) {
+        // Discovery is intentionally passive. The user must select a device
+        // and call requestPermission() from the future camera screen.
+    }
+
+    @Override public void onPermissionResult(UsbDevice device, boolean granted) {
+        Toast.makeText(this, granted ? "Permissão USB concedida" : "Permissão USB recusada", Toast.LENGTH_SHORT).show();
     }
 
     private static Bitmap createSyntheticFrame() {

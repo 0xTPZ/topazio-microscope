@@ -7,7 +7,7 @@
 | Windows 10/11 x64 | PySide6 + PyInstaller | DirectShow e Media Foundation | Homologado na bancada no payload Windows aprovado; o repositório contém a fonte e o build, não o binário |
 | Linux x86_64 | PySide6 + PyInstaller | V4L2/Any | Candidato de CI/headless; build e testes sem câmera preparados, UVC físico ainda não testado |
 | macOS | PySide6 + PyInstaller | AVFoundation/Any | Candidato CI nativo x86_64; build e testes headless preparados, câmera física e permissões ainda não testadas |
-| Android | Spike nativo mínimo em CI | USB Host/Camera2/UVC depende de API, permissões e hardware | APK debug sintético e emulador validados; USB/UVC físico não testado |
+| Android | Spike nativo mínimo em CI + enumeração USB passiva | USB Host/Camera2/UVC depende de API, permissões e hardware | APK debug sintético e emulador validados; enumeração/permissão ainda não exercitadas em hardware; captura UVC não implementada |
 | iOS/iPadOS | Não há aplicativo móvel neste repositório | USB/UVC depende de acessórios e APIs da Apple | Não suportado; nenhum IPA foi gerado |
 
 O backend é escolhido por plataforma em `capture/camera.py`. No Windows, os

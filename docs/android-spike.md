@@ -17,6 +17,15 @@ emulador deve confirmar instalação, abertura e existência desse arquivo. Isso
 prova apenas que a camada Android básica funciona; não prova USB Host, Camera2,
 UVC, captura ou compatibilidade com o microscópio.
 
+O `UsbUvcManager` agora usa apenas `UsbManager`/`UsbDevice` públicos para
+enumerar dispositivos com interface USB Video Class, observar conexão e
+desconexão e solicitar permissão somente depois de uma seleção explícita. A
+permissão não é solicitada automaticamente e nenhum dispositivo é reivindicado.
+O módulo ainda não captura frames: USB Host não equivale a uma câmera Camera2,
+e a conversão do transporte UVC exigiria suporte do fabricante, do sistema ou
+uma biblioteca externa cuja origem, manutenção e licença deverão ser avaliadas
+antes de ser adicionada.
+
 O Android documenta USB Host e câmeras externas em aparelhos compatíveis, mas
 a disponibilidade depende do hardware e do sistema. A próxima etapa física,
 fora desta missão, é testar enumeração/permissão em um dispositivo Android com

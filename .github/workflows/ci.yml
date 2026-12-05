@@ -154,8 +154,15 @@ jobs:
           test -d "$APP"
           xcrun simctl install "$DEVICE_ID" "$APP"
           xcrun simctl launch "$DEVICE_ID" com.topaziolabs.microscope.synthetic
-          CONTAINER="$(xcrun simctl get_app_container "$DEVICE_ID" com.topaziolabs.microscope.synthetic data)"
-          test -s "$CONTAINER/Documents/synthetic_frame.png"
+          for attempt in $(seq 1 30); do
+            CONTAINER="$(xcrun simctl get_app_container "$DEVICE_ID" com.topaziolabs.microscope.synthetic data 2>/dev/null || true)"
+            if test -n "$CONTAINER" && test -s "$CONTAINER/Documents/synthetic_frame.png"; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "synthetic_frame.png was not exported by the simulator app"
+          exit 1
       - name: Package unsigned simulator candidate
         run: |
           mkdir -p artifacts

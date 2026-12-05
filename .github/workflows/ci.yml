@@ -129,3 +129,43 @@ jobs:
           xcrun simctl list runtimes
       - name: Confirm no mobile Apple project is claimed
         run: test ! -e mobile/ios/TopazioMicroscope.xcodeproj
+
+  apple-simulator-spike:
+    needs: apple-toolchain-check
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned iOS simulator app
+        run: |
+          xcodebuild -project mobile/apple/TopazioSynthetic.xcodeproj \
+            -scheme TopazioSynthetic \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath artifacts/apple-derived \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Install and test synthetic frame in simulator
+        shell: bash
+        run: |
+          DEVICE_ID="$(xcrun simctl list devices available | sed -n 's/.*(\([0-9A-F-]*\)).*/\1/p' | head -n 1)"
+          test -n "$DEVICE_ID"
+          xcrun simctl boot "$DEVICE_ID" 2>/dev/null || true
+          xcrun simctl bootstatus "$DEVICE_ID" -b
+          APP="artifacts/apple-derived/Build/Products/Debug-iphonesimulator/TopazioSynthetic.app"
+          test -d "$APP"
+          xcrun simctl install "$DEVICE_ID" "$APP"
+          xcrun simctl launch "$DEVICE_ID" com.topaziolabs.microscope.synthetic
+          CONTAINER="$(xcrun simctl get_app_container "$DEVICE_ID" com.topaziolabs.microscope.synthetic data)"
+          test -s "$CONTAINER/Documents/synthetic_frame.png"
+      - name: Package unsigned simulator candidate
+        run: |
+          mkdir -p artifacts
+          ditto -c -k --sequesterRsrc --keepParent \
+            artifacts/apple-derived/Build/Products/Debug-iphonesimulator/TopazioSynthetic.app \
+            artifacts/topazio-microscope-ios-simulator-x86_64-${{ github.sha }}.zip
+      - name: Upload Apple simulator candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: topazio-microscope-ios-simulator-${{ github.sha }}
+          path: artifacts/topazio-microscope-ios-simulator-*.zip
+          if-no-files-found: error
+          retention-days: 7

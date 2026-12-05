@@ -27,7 +27,9 @@ e [External Accessory](https://developer.apple.com/documentation/externalaccesso
 4. Testar o microscópio por cabo/adaptador compatível e registrar modelo do
    iPad, versão do sistema e resultado.
 
-O CI agora tem um gate separado para inspecionar Xcode, SDK do simulador e
-runtimes disponíveis no runner macOS. Isso valida somente a disponibilidade da
-toolchain; como ainda não há um projeto iOS/iPadOS no repositório, não gera IPA
-nem declara suporte Apple pronto.
+O repositório agora contém um alvo nativo mínimo em `mobile/apple` e o CI tem
+um job separado que o compila sem assinatura, instala no simulador e verifica
+`Documents/synthetic_frame.png`. O pacote resultante é exclusivo do simulador,
+não é IPA para iPhone/iPad físico e não prova câmera, USB ou UVC.
+
+O gate adicional continua inspecionando Xcode, SDK e runtimes no runner macOS.

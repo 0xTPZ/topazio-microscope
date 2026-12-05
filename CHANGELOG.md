@@ -1,5 +1,14 @@
 # Changelog
 
+## Próxima — Daily polish
+
+- imagem de inspeção destacada na aba Captura;
+- ações rápidas Foto, Gravar e Congelar junto da imagem;
+- estado da câmera e resolução/FPS real visíveis no cabeçalho;
+- botões rápidos sincronizados com os controles avançados existentes;
+- layout e tipografia refinados para 1024×600 e 1366×768;
+- regressões headless com frames sintéticos, sem abrir câmera física.
+
 ## Próxima — Topázio Repair Assistant
 
 - nova aba Assistente com painel lateral recolhível e visualização de ROI;

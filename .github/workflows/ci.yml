@@ -91,17 +91,24 @@ jobs:
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0" "emulator" "system-images;android-35;google_apis;x86_64"
       - name: Build reproducible debug APK
         run: gradle --no-daemon -p mobile/android assembleDebug
+      - name: Enable KVM for emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
       - name: Test APK in emulator without camera
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
           target: google_apis
           arch: x86_64
-          profile: pixel_2
+          profile: pixel_7_pro
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          disable-animations: true
           script: |
             adb install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk
             adb shell am start -n com.topaziolabs.microscope.mobile/.MainActivity
-            adb shell 'for i in $(seq 1 30); do test -s /data/data/com.topaziolabs.microscope.mobile/files/synthetic_frame.png && exit 0; sleep 1; done; exit 1'
+            adb shell 'for i in $(seq 1 30); do run-as com.topaziolabs.microscope.mobile test -s files/synthetic_frame.png && exit 0; sleep 1; done; exit 1'
       - name: Upload Android spike APK
         uses: actions/upload-artifact@v4
         with:

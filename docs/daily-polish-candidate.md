@@ -15,6 +15,23 @@ Daily, baseada em `feature/repair-assistant` no commit `e733a3d`.
 - o painel lateral continua rolável e a galeria permanece acessível em telas
   de 1024×600 e 1366×768.
 
+## Acabamento visual desta rodada
+
+- paleta grafite com ciano frio para foco e ações ativas e âmbar discreto para
+  captura, foco e alertas;
+- ícones nativos simples nos comandos **Foto**, **Gravar** e **Congelar**,
+  mantendo os rótulos e os fluxos existentes;
+- estados desabilitado, disponível, gravando e congelado com contraste
+  explícito;
+- estado vazio da visualização tratado como área de instrumento, com
+  indicação clara de que a captura ainda não foi iniciada;
+- galeria da sessão integrada ao painel de visualização, com miniaturas
+  maiores e orientação para reabrir capturas;
+- rótulos redundantes da aba lateral compactados, sem remover ações ou
+  tooltips, permitindo que o painel seja exibido integralmente em 1024×600;
+- abas laterais configuradas para caberem na composição compacta, mantendo
+  Câmera, Imagem, Inspeção e Captura acessíveis.
+
 ## Validação automatizada
 
 Os testes da interface usam `QT_QPA_PLATFORM=offscreen` e frames sintéticos.
@@ -26,6 +43,11 @@ Eles não inicializam câmera, não leem capturas reais e não alteram drivers.
 - `tests/layout_responsive.py`: aprovado em 1024×600, 1280×720, 1366×768,
   1920×1080 e 2560×1440;
 - `py_compile` dos módulos alterados: aprovado;
+- regressão direta dos 15 testes sem fixtures: aprovada;
+- geometria offscreen: abas e painel lateral ajustados em 1024×600 e
+  1366×768;
+- capturas visuais offscreen com frame sintético: aprovadas em 1024×600 e
+  1366×768;
 - empacotamento portátil com PyInstaller: aprovado;
 - inicialização do executável candidato sem câmera: aprovada.
 

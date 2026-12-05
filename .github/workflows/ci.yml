@@ -42,3 +42,27 @@ jobs:
             artifacts/linux/TopazioMicroscope-linux-x86_64.tar.gz.sha256
           if-no-files-found: error
           retention-days: 7
+
+  macos-candidate:
+    runs-on: macos-13
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m py_compile run_app.py topazio_microscope/capture/camera.py topazio_microscope/capture/worker.py packaging/windows/installer_app.py
+      - run: python -c "from tests.test_platform_backends import test_platform_backend_contract; test_platform_backend_contract(); from tests.test_processing import test_focus_and_profiles; test_focus_and_profiles(); from tests.test_worker_and_recording import test_worker_lifecycle_without_camera,test_recording_dimensions_with_zoom; test_worker_lifecycle_without_camera(); test_recording_dimensions_with_zoom(); from tests.test_ui_polish import test_capture_surface_keeps_quick_actions_and_advanced_tabs,test_capture_surface_is_readable_at_supported_sizes; test_capture_surface_keeps_quick_actions_and_advanced_tabs(); test_capture_surface_is_readable_at_supported_sizes(); print('macOS headless tests passed')"
+      - run: python tests/layout_responsive.py
+      - run: bash packaging/macos/build.sh
+      - name: Upload macOS candidate artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: topazio-microscope-macos-${{ github.sha }}
+          path: |
+            artifacts/macos/TopazioMicroscope-macos-*.tar.gz
+            artifacts/macos/TopazioMicroscope-macos-*.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 7

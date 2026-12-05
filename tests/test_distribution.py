@@ -88,4 +88,5 @@ def test_launch_once_uses_installed_cwd_and_deduplicates():
         assert installer.launch_once(executable, state, fake_popen)
         assert not installer.launch_once(executable, state, fake_popen)
         assert len(calls) == 1
-        assert calls[0] == ([str(executable)], str(executable.parent))
+        resolved = executable.resolve()
+        assert calls[0] == ([str(resolved)], str(resolved.parent))

@@ -44,7 +44,8 @@ jobs:
           retention-days: 7
 
   macos-candidate:
-    runs-on: macos-13
+    # macos-13 foi retirado; este runner mantém x86_64 para as wheels atuais.
+    runs-on: macos-15-intel
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
